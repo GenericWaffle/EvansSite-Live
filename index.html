@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Life of my father, George Evans</title>
+    <base href="/EvansSite-Live/" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+</head>
+
+<body>
+    <div id="app">
+        <!-- Minimal dark loader while WebAssembly initializes -->
+        <div style="display:flex;justify-content:center;align-items:center;min-height:100vh;background-color:#0b0f17;color:#e2b755;font-family:sans-serif;">
+            Loading...
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+
+    <!-- Loaded exactly ONCE -->
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>
+        window.initScrollObserver = () => {
+            if (!('IntersectionObserver' in window)) return;
+
+            // Disconnect any existing observer on hot-reload so elements aren't observed twice
+            if (window._bioObserver) {
+                window._bioObserver.disconnect();
+            }
+
+            window._bioObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Fade IN once at least 18% of the section enters view
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.18) {
+                        entry.target.classList.add('active');
+                    } 
+                    // Fade OUT only when it is nearly completely off-screen (< 3% visible)
+                    else if (!entry.isIntersecting || entry.intersectionRatio <= 0.03) {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, { 
+                // Fire callbacks at both the 3% exit boundary and 18% entrance boundary
+                threshold: [0.0, 0.03, 0.18]
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => window._bioObserver.observe(el));
+        };
+    </script>
+</body>
+
+</html>

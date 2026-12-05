@@ -1,0 +1,970 @@
+/* :root {
+    --bg-base: #0b0f17;
+    --bg-card: #151c28;
+    --border-color: #243046;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-gold: #e2b755;
+    --accent-blue: #3b82f6;
+    --radius: 12px;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+} */
+
+:root {
+ --bg-base: #060911;
+    --bg-royal: #0d2149;
+    --bg-card: rgba(16, 26, 46, 0.85); /* Slightly higher opacity for sharper text contrast */
+    --border-color: #253b66;
+    --text-primary: #ffffff;
+    --text-muted: #cbd5e1;             /* Brighter slate-white for comfortable elderly readability */
+    --accent-gold: #e2b755;
+    --accent-blue: #60a5fa;            /* Slightly brighter sky-royal blue for headings on dark backgrounds */
+    --radius: 12px;
+}
+
+body {
+    background-color: #070b14;
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(25, 65, 145, 0.55) 0%, rgba(10, 22, 48, 0.35) 45%, rgba(6, 9, 17, 0.95) 85%),
+        linear-gradient(180deg, #0b1d42 0%, #070b14 55%, #04060b 100%);
+    /* Removed background-attachment: fixed so iOS Safari does not turn black mid-scroll */
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.18rem;
+    margin: 0;
+    padding: 0;
+    line-height: 1.75;
+}
+
+
+.bio-container {
+    max-width: 980px;   /* Slightly wider container so larger text has room to breathe */
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+/* Accents & Typography */
+.gold-text { color: var(--accent-gold); }
+.blue-text { color: var(--accent-blue); }
+
+.star-accent {
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: var(--text-primary);
+    font-size: 3.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem 0;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 2.35rem;
+    margin-bottom: 2.25rem;
+}
+
+.section-divider {
+    height: 1px;
+    background: radial-gradient(circle, var(--border-color) 0%, transparent 100%);
+    margin: 3.5rem 0;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card h3 {
+    font-size: 1.65rem;
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+}
+
+.card h4 {
+    font-size: 1.45rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.accent-list {
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+}
+.accent-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* Photo Frames & Placeholders */
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #1e293b;
+    display: block;
+}
+
+.hero-photo-frame, .final-photo-frame {
+    max-width: 420px;
+    height: 480px;
+    margin: 0 auto 2rem auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--accent-gold);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.intro-card {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Union (Mom & Dad) */
+.union-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 860px; /* Widened from 550px so 3-4 photos sit comfortably side by side */
+    margin: 0 auto;
+    border-top: 3px solid var(--accent-blue);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.union-photo-frame {
+    width: 100%;
+    height: 320px;
+}
+
+.union-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 3fr));
+    gap: 0.75rem;
+    padding: 1rem 1rem 0 1rem;
+}
+
+.union-grid-item {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: #0b1324;
+    aspect-ratio: 4 / 5; /* Keeps mixed portrait/landscape scans uniform in the row */
+}
+
+.union-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%; /* Anchors near the top so faces stay framed */
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.union-grid-item:hover img {
+    transform: scale(1.04); /* Subtle zoom on hover */
+}
+
+.union-summary {
+    padding: 1.5rem 2rem;
+    text-align: center;
+}
+
+.card p, .union-summary p, .accent-list li {
+    font-size: 1.18rem;
+    color: var(--text-muted);
+}
+
+/* Children Zig-Zag Grid */
+.child-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.child-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.avatar-col {
+    flex-shrink: 0;
+}
+
+.circle-avatar {
+   width: 190px;
+    height: 190px;
+    border-radius: 18px; /* Rounded square instead of 50% circle */
+    border: 4px solid var(--accent-gold);
+    background-color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.circle-avatar img {
+ width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.bio-col {
+    flex-grow: 1;
+}
+
+/* Split Section (Accomplishments) */
+.split-section {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.split-col {
+    flex: 1;
+}
+
+.standard-photo-frame {
+    height: 360px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* Closing Life Card */
+.centered-life-card {
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+    text-align: center;
+    border-left: 3px solid var(--accent-gold);
+}
+
+
+
+.photo-placeholder {
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: contain;
+    background: #0b1324;
+    display: block;
+}
+
+.hero-photo-frame, .final-photo-frame {
+    max-width: 440px;
+    height: auto;
+    margin: 0 auto 2rem auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 2px solid var(--accent-gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.union-photo-frame {
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+}
+
+.standard-photo-frame {
+    height: auto;
+    max-height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* .children-section {
+    animation: sectionFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+} */
+
+@keyframes sectionFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .child-row, .child-row.reverse {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .split-section {
+        flex-direction: column;
+    }
+
+    .hero-photo-frame, .final-photo-frame {
+        height: 380px;
+    }
+}
+
+/* --- Scroll Animation Classes --- */
+/* .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+} */
+
+/* --- Scroll Animation Classes --- */
+/* .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: 
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+} */
+
+/* --- Scroll Animation Classes --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: 
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), 
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    /* will-change: opacity, transform; */
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+img.photo-placeholder {
+    min-height: 250px;
+    background-color: #1e293b;
+}
+
+/* --- Military Overlapping Swing Cards --- */
+.military-swap-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+/* Visually hide radio inputs while keeping keyboard/screen-reader accessibility */
+.military-swap-wrapper input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.military-selector {
+    display: grid;
+    grid-template-areas:
+        'original restored'
+        'pick     pick';
+    align-items: center;
+    justify-items: center;
+}
+
+.military-selector label {
+    display: block;
+    cursor: pointer;
+}
+
+.photo-card {
+    position: relative;
+    width: 235px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 0.55rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+    transition: border-color 0.3s ease;
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 8px;
+    display: block;
+}
+
+.photo-badge {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    background-color: rgba(6, 9, 17, 0.85);
+    color: var(--text-muted);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+.photo-badge.gold {
+    color: var(--accent-gold);
+}
+
+.original-card {
+    grid-area: original;
+    margin-right: -18px;
+    --swing: -30px;
+    --overlap: 28px;
+}
+
+.restored-card {
+    grid-area: restored;
+    margin-left: -18px;
+    --swing: 30px;
+    --overlap: -28px;
+}
+
+/* Swing active card to the front */
+#original-radio:checked ~ .military-selector .original-card,
+#restored-radio:checked ~ .military-selector .restored-card {
+    border-color: var(--accent-gold);
+    animation-name: card-swing-forwards;
+}
+
+/* Swing inactive card to the back */
+#original-radio:checked ~ .military-selector .restored-card,
+#restored-radio:checked ~ .military-selector .original-card {
+    animation-name: card-swing-backwards;
+}
+
+@keyframes card-swing-forwards {
+    0% {
+        z-index: 1;
+        transform: scale(0.9);
+        filter: brightness(0.75);
+    }
+    50% {
+        transform: translateX(var(--swing));
+    }
+    100% {
+        z-index: 2;
+        transform: translateX(var(--overlap)) scale(1.08);
+        filter: brightness(1);
+    }
+}
+
+@keyframes card-swing-backwards {
+    0% {
+        z-index: 2;
+        transform: translateX(var(--overlap)) scale(1.08);
+        filter: brightness(1);
+    }
+    50% {
+        transform: translateX(var(--swing));
+    }
+    100% {
+        z-index: 1;
+        transform: scale(0.9);
+        filter: brightness(0.75);
+    }
+}
+
+/* Pill Toggle Button Below Cards */
+.swap-pick {
+    grid-area: pick;
+    margin: 2.25rem auto 0;
+    padding: 0.65rem 1.4rem;
+    border: 2px solid var(--accent-gold);
+    border-radius: 9999px;
+    background-color: rgba(13, 33, 73, 0.9);
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    user-select: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.swap-pick:hover {
+    background-color: #163575;
+    transform: translateY(-2px);
+}
+
+/* Hide the toggle button for whichever card is already in front */
+#original-radio:checked ~ .military-selector .original-pick,
+#restored-radio:checked ~ .military-selector .restored-pick {
+    display: none;
+}
+
+/* Tighter overlap on mobile phones so both cards stay inside screen bounds */
+@media (max-width: 560px) {
+    .photo-card {
+        width: 195px;
+    }
+
+    .original-card {
+        margin-right: -75px;
+        --swing: -85px;
+        --overlap: 45px;
+    }
+
+    .restored-card {
+        margin-left: -75px;
+        --swing: 85px;
+        --overlap: -45px;
+    }
+}
+
+.grandkids-branch {
+    margin-top: 1.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.grandkids-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    user-select: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #163575 0%, #0d2149 100%);
+    border: 2px solid var(--accent-gold);
+    color: var(--text-primary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.grandkids-header::-webkit-details-marker {
+    display: none;
+}
+
+/* Automatic Chevron Indicator that Rotates When Opened */
+.grandkids-header::after {
+    content: '\25BC';
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    margin-left: 0.35rem;
+    transition: transform 0.25s ease;
+}
+
+.grandkids-branch[open] .grandkids-header::after {
+    transform: rotate(180deg);
+}
+
+.grandkids-header:hover {
+    background: linear-gradient(180deg, #1d4494 0%, #122d63 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(226, 183, 85, 0.25);
+}
+.grandkids-header:active {
+    transform: translateY(0);
+}
+
+.branch-line {
+    color: var(--accent-gold);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.toggle-hint {
+    display: none;
+}
+
+.grandkids-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    padding-left: 0.5rem;
+    animation: branchFadeIn 0.4s ease;
+}
+
+.grandkid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    transition: transform 0.25s ease;
+}
+
+.grandkid-item:hover {
+    transform: translateY(-4px);
+}
+
+.grandkid-item img {
+    width: 115px;
+    height: 115px;
+    border-radius: 14px;
+    border: 2px solid var(--accent-blue);
+    object-fit: cover;
+    object-position: center 20%;
+    background-color: #1e293b;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grandkid-item:hover img {
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 18px rgba(226, 183, 85, 0.25);
+}
+
+.grandkid-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+@keyframes branchFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Full-Bleed Hero Split Backdrop (Flag Left + Holy Bible Right) --- */
+.hero-section {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Dissolves smoothly at the bottom into the royal-blue page background */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 62%, transparent 100%);
+}
+
+.backdrop-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 54%;
+    height: 100%;
+    background-image: url('../images/bg-flag.jpg');
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
+    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+}
+
+.backdrop-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 54%;
+    height: 100%;
+    background-image: url('../images/bg-bible.jpg');
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
+    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+}
+
+/* Center Royal-Blue Vignette so Title & Portrait Stay High-Contrast */
+.backdrop-fade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(11, 29, 66, 0.5) 0%, rgba(11, 29, 66, 0.15) 85%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* --- U.S. Army E-9 Rank Insignia --- */
+.insignia-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.e9-insignia {
+    width: 78px;
+    height: auto;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+    transition: transform 0.3s ease;
+}
+
+.e9-insignia:hover {
+    transform: scale(1.07);
+}
+
+
+/* --- Clickable Thumbnails & Full-Size Lightbox Modal --- */
+.clickable-photo {
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.clickable-photo:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 24px rgba(226, 183, 85, 0.35);
+}
+
+.photo-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(4, 6, 11, 0.88);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    animation: modalFadeIn 0.25s ease;
+    cursor: zoom-out;
+}
+
+.photo-modal-dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 92vw;
+    max-height: 92vh;
+    background-color: var(--bg-royal);
+    border: 2px solid var(--accent-gold);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    cursor: default;
+}
+
+.photo-modal-close {
+    align-self: flex-end;
+    margin-bottom: 0.65rem;
+    padding: 0.45rem 1.1rem;
+    background-color: rgba(6, 9, 17, 0.9);
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-gold);
+    border-radius: 9999px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.photo-modal-close:hover {
+    background-color: var(--accent-gold);
+    color: #060911;
+    transform: scale(1.04);
+}
+
+.photo-modal-img {
+    max-width: 88vw;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    background-color: #060911;
+}
+
+.photo-modal-caption {
+    margin-top: 0.85rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+
+/* --- Closing Section: Faded Memory Wall Collage & Foreground Portrait --- */
+.closing-section {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: 4.5rem 1.5rem 4rem 1.5rem;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.closing-collage-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Dissolve top and bottom edges seamlessly into the dark royal-blue page background */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 18%,
+        rgba(0, 0, 0, 0.85) 82%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 18%,
+        rgba(0, 0, 0, 0.85) 82%,
+        transparent 100%
+    );
+}
+
+.collage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.15rem;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1rem;
+    opacity: 0.24; /* Subtle enough that foreground card & portrait pop clearly */
+    /* filter: saturate(0.85) contrast(1.05); */
+}
+
+/* Polaroid-style thin border + subtle organic tilts inspired by scrapbook collages */
+.collage-tile {
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 6px 6px 16px 6px;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    aspect-ratio: 4 / 5;
+}
+
+.collage-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 3px;
+    display: block;
+}
+
+.tilt-left { transform: rotate(-3.5deg) translateY(6px); }
+.tilt-right { transform: rotate(3deg) translateY(-6px); }
+.tilt-slight-left { transform: rotate(-1.8deg); }
+.tilt-slight-right { transform: rotate(2deg); }
+
+/* Center radial shadow behind the foreground card and portrait for high elderly readability */
+.closing-collage-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 52%,
+        rgba(6, 9, 17, 0.72) 0%,
+        rgba(11, 29, 66, 0.35) 65%,
+        rgba(6, 9, 17, 0.85) 100%
+    );
+}
+
+/* Keep "The Measure of a Man" card & Dad's final portrait front-and-center */
+.closing-foreground {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.closing-foreground .centered-life-card {
+    background-color: rgba(13, 25, 48, 0.58); /* Transparent navy glass so the collage shows through */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(226, 183, 85, 0.45);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+}
+
+.closing-foreground .centered-life-card p {
+    color: #ffffff; /* Pure solid white so text stays crisp over the collage */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Mobile adjustment: 3 columns on smaller screens so tiles remain recognizable */
+@media (max-width: 768px) {
+    .collage-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+}
+@media (hover: none) and (pointer: coarse) {
+    .children-section.reveal,
+    .closing-section.reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hide Blazor's default bottom error bar from public visitors */
+#blazor-error-ui {
+    display: none !important;
+}
